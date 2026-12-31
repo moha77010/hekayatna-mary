@@ -3,151 +3,185 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>حكايتنا يا ماري ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#fffafa;
- color:#54232b;
- text-align:center;
+ margin:0;font-family:Tahoma,Arial,sans-serif;
+ background:#fff7f8;color:#56343b;text-align:center;
 }
-header{
- min-height:90vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- padding:30px 20px;
- background:linear-gradient(180deg,#fff,#fff0f2);
+section{padding:45px 18px;max-width:850px;margin:auto}
+.hero{
+ min-height:100vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ background:linear-gradient(145deg,#fff0f3,#fff);
+ padding:25px
 }
-.heart{font-size:75px;animation:beat 1.3s infinite}
-@keyframes beat{50%{transform:scale(1.18)}}
-h1{color:#b51f3b;font-size:36px}
-h2{color:#b51f3b}
-p{line-height:2}
+h1{color:#c43d5b;font-size:35px}
+h2{color:#c43d5b}
+p{line-height:2;font-size:17px}
 button{
- background:#b51f3b;color:white;border:0;
- border-radius:30px;padding:13px 25px;
- font-size:16px;cursor:pointer;margin:8px;
-}
-section{padding:55px 18px;border-bottom:1px solid #f4d9de}
-.card{
- background:white;border:1px solid #f3d4da;
- border-radius:18px;padding:22px;margin:15px auto;
- max-width:520px;box-shadow:0 5px 20px #7e253010;
+ border:0;background:#c43d5b;color:white;
+ padding:14px 25px;border-radius:30px;
+ font-size:17px;cursor:pointer;margin:10px
 }
 input,textarea{
- width:100%;padding:13px;margin:8px 0;
- border:1px solid #e7bdc6;border-radius:12px;
- font-size:16px;
+ width:100%;max-width:500px;padding:14px;
+ border:1px solid #e8b9c4;border-radius:12px;
+ margin:10px;font-size:16px;background:white
 }
-.gallery{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin-top:15px;
+.card{
+ background:white;border-radius:20px;padding:22px;
+ margin:20px auto;box-shadow:0 5px 22px #dbaeb522;
+ max-width:650px
 }
-.gallery img{
- width:100%;height:180px;object-fit:cover;
- border-radius:14px;
+.photo{
+ width:100%;height:250px;object-fit:cover;
+ border-radius:15px;background:#fce7ec
 }
-.letter{display:none;background:#fff0f2;padding:18px;border-radius:15px}
-footer{padding:35px;color:#b51f3b}
+.hidden{display:none}
+.heart{font-size:55px;color:#d84b68}
+.small{color:#a77b84;font-size:14px}
 </style>
 </head>
 <body>
 
-<header>
- <div class="heart">❤️</div>
+<div class="hero" id="welcome">
+ <div class="heart">♥</div>
  <h1>حكايتنا يا ماري</h1>
- <p>إلى أجمل إنسانة في حياتي...<br>
- هذه الصفحة الصغيرة تحمل حباً كبيراً لكِ.</p>
- <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
- ابدئي رحلتنا ❤️
- </button>
-</header>
+ <p>كل حكاية لها بداية…<br>وحكايتنا أجمل حكاية.</p>
+ <p>هنا جمعت لكِ ذكرياتنا، وأشياء كثيرة أريد أن أقولها لكِ.</p>
+ <button onclick="show('password')">ابدئي رحلتنا ❤️</button>
+</div>
 
-<section id="memories">
- <h2>📸 ذكرياتنا</h2>
- <p>كل صورة تحكي حكاية، وكل ذكرى لها مكان في قلبي.</p>
- <div class="card">
-  <p>أضيفي صور ذكرياتنا هنا عندما نجهز معرض الصور.</p>
-  <input type="file" id="photos" accept="image/*" multiple>
-  <div class="gallery" id="gallery"></div>
- </div>
+<section id="password" class="hidden">
+ <div class="heart">🔐</div>
+ <h2>قبل أن نبدأ رحلتنا...</h2>
+ <p>هناك تاريخ لا يمكن أن ننساه.<br>ما تاريخ خطوبتنا؟</p>
+ <input id="pass" placeholder="اكتبي التاريخ هنا">
+ <br>
+ <button onclick="checkPassword()">افتحي حكايتنا ❤️</button>
+ <p id="error"></p>
 </section>
 
-<section>
- <h2>💕 أسئلة لماري</h2>
- <div class="card">
-  <p id="question">ما أجمل ذكرى تتذكرينها بيننا؟</p>
-  <textarea id="answer" placeholder="اكتبي إجابتك هنا يا ماري..."></textarea>
-  <button onclick="nextQuestion()">السؤال التالي ❤️</button>
- </div>
+<section id="memories" class="hidden">
+ <h1>ذكرياتنا ❤️</h1>
+ <p>كل ذكرى هنا جزء من حكايتنا.</p>
+ <div id="memoryList"></div>
+ <button onclick="show('questions')">ننتقل إلى أسئلتك يا ماري ❤️</button>
 </section>
 
-<section>
- <h2>💌 رسائل من قلبي</h2>
+<section id="questions" class="hidden">
+ <h1>أسئلة لماري ❤️</h1>
  <div class="card">
-  <button onclick="showLetter(1)">افتحي رسالتي الأولى</button>
-  <div class="letter" id="letter1">
-   يا ماري، وجودك في حياتي أجمل هدية،
-   وأتمنى أن تكون كل أيامنا القادمة مليئة بالحب والسعادة. ❤️
-  </div>
-  <button onclick="showLetter(2)">افتحي المفاجأة الثانية</button>
-  <div class="letter" id="letter2">
-   مهما مرت الأيام، سأظل أختارك في كل مرة،
-   وأحلم أن نصنع معاً أجمل الذكريات. 🌹
-  </div>
+  <h3>السؤال الأول</h3>
+  <p>إيش أحلى ذكرى تتذكريها ولما قريتيها ابتسمتي؟</p>
+  <textarea placeholder="اكتبي إجابتك يا ماري..." id="q1"></textarea>
  </div>
+ <div class="card">
+  <h3>السؤال الثاني</h3>
+  <p>لو رجع بك الزمن، عتختاري محمد؟</p>
+  <textarea placeholder="إجابتك..." id="q2"></textarea>
+ </div>
+ <div class="card">
+  <h3>السؤال الثالث</h3>
+  <p>إيش ودك تقولي لمحمد؟</p>
+  <textarea placeholder="قولي له كل اللي في قلبك..." id="q3"></textarea>
+ </div>
+ <button onclick="show('letters')">رسائل من القلب ❤️</button>
 </section>
 
-<section>
- <h2>⏳ موعدنا المنتظر</h2>
+<section id="letters" class="hidden">
+ <h1>رسائل من القلب ❤️</h1>
  <div class="card">
-  <p>قريباً نبدأ فصلاً جديداً من حكايتنا.</p>
-  <h2>إلى الأبد معاً ❤️</h2>
-  <p>شوال... بداية أجمل أيامنا بإذن الله.</p>
+  <p>
+   يا ماري…<br>
+   أحبك لأنك لم تكوني مجرد شخص مر في حياتي،
+   بل كنتِ الحكاية التي انتظرتها والحلم الذي حاولت الوصول إليه.
+   <br><br>
+   تذكرين البدايات؟ الأغاني والروابط والتلميحات والضحكات؟
+   كل تفصيلة صغيرة منها أصبحت جزءاً لا ينسى مني.
+   <br><br>
+   حاربنا الظروف، وانتظرنا كثيراً، وحاول كل واحد منا
+   أن يصل إلى الآخر. واليوم أنا سعيد لأننا اقتربنا من
+   الحياة التي حلمنا بها.
+   <br><br>
+   أريد أن أكون معك في تفاصيل أيامك، في فرحك وتعبك،
+   في ضحكتك وكل لحظة من عمرك.
+   <br><br>
+   وبعد كل هذه السنوات، ما زلت أختارك،
+   وسأختارك كل يوم.
+   <br><br>
+   أحبك يا ماري ❤️
+  </p>
  </div>
+ <button onclick="show('future')">موعدنا المنتظر ❤️</button>
 </section>
 
-<footer>
- <div class="heart">❤️</div>
- <h2>أحبك يا ماري</h2>
- <p>حكايتنا لم تنتهِ... بل بدأت للتو.</p>
-</footer>
+<section id="future" class="hidden">
+ <div class="heart">💍</div>
+ <h1>موعدنا المنتظر</h1>
+ <p>بعد كل الانتظار والمحاولات والذكريات…<br>
+ لم يبقَ إلا القليل لنبدأ حياتنا معاً.</p>
+ <div class="card">
+  <h2>أنا قابل بك شريك حياتي إلى الأبد ❤️</h2>
+  <button onclick="document.getElementById('voteResult').innerText='يا أجمل نصيب… أحبك يا ماري ❤️'">
+   أقبل بك إلى الأبد ❤️
+  </button>
+  <p id="voteResult"></p>
+ </div>
+ <div class="heart">♥</div>
+ <h1>أحبك يا ماري</h1>
+ <p>من أول الحكاية… وإلى آخر العمر.</p>
+</section>
 
 <script>
-const questions=[
- "ما أجمل ذكرى تتذكرينها بيننا؟",
- "ما أكثر شيء تحبينه في علاقتنا؟",
- "أين تتمنين أن نسافر معاً؟",
- "ما الحلم الذي تريدين أن نحققه معاً؟",
- "ما الرسالة التي تريدين أن تقوليها لي الآن؟"
+const memories=[
+["أول صورة لنا معاً","رابع سنة ندخلها أنا وأنتِ، وخطوبة سنتين و6 أشهر، وحب 14 سنة، ونكون نصيب بعض خلال شهرين وأخيراً ❤️"],
+["أول كلوز في الإنستغرام","تتذكرين أول كلوز سويته لك؟ كانت مساحة صغيرة تخصنا وحدنا، فيها تلميحاتنا وضحكاتنا وكلام ما يفهمه غيرنا. تفاصيل بسيطة لكنها غالية على قلبي."],
+["عقد الزواج الذي سويناه","حتى قبل اليوم الحقيقي كان لنا حلم نعيشه. سوينا عقدنا بطريقتنا، وخلال شهرين بإذن الله بنسوي العقد الحقيقي الذي يجمعنا أمام الدنيا كلها ❤️"],
+["محاولتنا عشان نكون نصيب بعض","كم حاربنا الدنيا عشان نكون مع بعض، وكل واحد يحاول من جهته. إلى أن ماري قررت تفصلها وتسبر كل حاجة، وكانت خطوة غيرت حكايتنا."],
+["حكايتنا في الروابط 🖤!","كنا نتكلم بهذا الرابط ونلمح لبعض بحركة 🖤! عشان نتأكد أن الرسالة مننا، ونسولف بالروابط. كان لنا عالم صغير لا يعرفه غيرنا."],
+["حلاوة الحب والبدايات","أيام البدايات الحلوة، نغني مع بعض ونرسل أغاني الحب وكلاماً لبعض. كانت كل أغنية تحمل إحساساً، وكل كلمة لها حكاية."],
+["خطوبتنا وانتصار الحب","يوم انتصرنا فيه وانتصر حبنا. مشاعري وفرحتي في ذلك اليوم لا يمكن وصفهما بالكلام. كان يوماً انتظرته من قلبي."],
+["أول وردة أهديتها لك","أول وردة وأول يوم أعطيك فيه ورداً. كان شعوري ضخماً، بين التوتر والقلق والفرح الذي لم أستطع إخفاءه."],
+["أول مرة أشوف عيونك","من أول مرة شفت عيونك حبيتها وأدمنتها. أصبحت من أجمل التفاصيل التي لا أنساها أبداً."],
+["البلاد في محرم","كانت أول مرة أشوفك بعد ما كنا نصيب بعض. الشغف كان جميلاً، والنظرات لها معنى مختلف، وقلبي مليان فرحة."]
 ];
-let current=0;
-function nextQuestion(){
- current=(current+1)%questions.length;
- document.getElementById("question").textContent=questions[current];
- document.getElementById("answer").value="";
-}
-function showLetter(n){
- const el=document.getElementById("letter"+n);
- el.style.display=el.style.display==="block"?"none":"block";
-}
-document.getElementById("photos").addEventListener("change",function(){
- const gallery=document.getElementById("gallery");
- [...this.files].forEach(file=>{
-  const reader=new FileReader();
-  reader.onload=e=>{
-   const img=document.createElement("img");
-   img.src=e.target.result;
-   gallery.appendChild(img);
-  };
-  reader.readAsDataURL(file);
- });
+
+const list=document.getElementById('memoryList');
+memories.forEach((m,i)=>{
+ const card=document.createElement('div');
+ card.className='card';
+ card.innerHTML=`
+ <h2>الذكرى ${i+1}: ${m[0]}</h2>
+ <label>
+  <img class="photo" id="photo${i}" src="" alt="صورة الذكرى ${i+1}">
+ </label>
+ <p>${m[1]}</p>
+ <input type="file" accept="image/*" onchange="previewPhoto(event,${i})">
+ `;
+ list.appendChild(card);
 });
+
+function previewPhoto(event,i){
+ const file=event.target.files[0];
+ if(!file)return;
+ document.getElementById('photo'+i).src=URL.createObjectURL(file);
+}
+function show(id){
+ document.querySelectorAll('body > section,body > .hero').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+function checkPassword(){
+ if(document.getElementById('pass').value.trim()==='4/26'){
+  show('memories');
+ }else{
+  document.getElementById('error').innerText='حاولي مرة ثانية يا ماري ❤️';
+ }
+}
 </script>
 </body>
 </html>
