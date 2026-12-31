@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكايتنا يا ماري ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#fffafa;
+ color:#54232b;
+ text-align:center;
+}
+header{
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:30px 20px;
+ background:linear-gradient(180deg,#fff,#fff0f2);
+}
+.heart{font-size:75px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+h1{color:#b51f3b;font-size:36px}
+h2{color:#b51f3b}
+p{line-height:2}
+button{
+ background:#b51f3b;color:white;border:0;
+ border-radius:30px;padding:13px 25px;
+ font-size:16px;cursor:pointer;margin:8px;
+}
+section{padding:55px 18px;border-bottom:1px solid #f4d9de}
+.card{
+ background:white;border:1px solid #f3d4da;
+ border-radius:18px;padding:22px;margin:15px auto;
+ max-width:520px;box-shadow:0 5px 20px #7e253010;
+}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #e7bdc6;border-radius:12px;
+ font-size:16px;
+}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;margin-top:15px;
+}
+.gallery img{
+ width:100%;height:180px;object-fit:cover;
+ border-radius:14px;
+}
+.letter{display:none;background:#fff0f2;padding:18px;border-radius:15px}
+footer{padding:35px;color:#b51f3b}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="heart">❤️</div>
+ <h1>حكايتنا يا ماري</h1>
+ <p>إلى أجمل إنسانة في حياتي...<br>
+ هذه الصفحة الصغيرة تحمل حباً كبيراً لكِ.</p>
+ <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+ ابدئي رحلتنا ❤️
+ </button>
+</header>
+
+<section id="memories">
+ <h2>📸 ذكرياتنا</h2>
+ <p>كل صورة تحكي حكاية، وكل ذكرى لها مكان في قلبي.</p>
+ <div class="card">
+  <p>أضيفي صور ذكرياتنا هنا عندما نجهز معرض الصور.</p>
+  <input type="file" id="photos" accept="image/*" multiple>
+  <div class="gallery" id="gallery"></div>
+ </div>
+</section>
+
+<section>
+ <h2>💕 أسئلة لماري</h2>
+ <div class="card">
+  <p id="question">ما أجمل ذكرى تتذكرينها بيننا؟</p>
+  <textarea id="answer" placeholder="اكتبي إجابتك هنا يا ماري..."></textarea>
+  <button onclick="nextQuestion()">السؤال التالي ❤️</button>
+ </div>
+</section>
+
+<section>
+ <h2>💌 رسائل من قلبي</h2>
+ <div class="card">
+  <button onclick="showLetter(1)">افتحي رسالتي الأولى</button>
+  <div class="letter" id="letter1">
+   يا ماري، وجودك في حياتي أجمل هدية،
+   وأتمنى أن تكون كل أيامنا القادمة مليئة بالحب والسعادة. ❤️
+  </div>
+  <button onclick="showLetter(2)">افتحي المفاجأة الثانية</button>
+  <div class="letter" id="letter2">
+   مهما مرت الأيام، سأظل أختارك في كل مرة،
+   وأحلم أن نصنع معاً أجمل الذكريات. 🌹
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>⏳ موعدنا المنتظر</h2>
+ <div class="card">
+  <p>قريباً نبدأ فصلاً جديداً من حكايتنا.</p>
+  <h2>إلى الأبد معاً ❤️</h2>
+  <p>شوال... بداية أجمل أيامنا بإذن الله.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="heart">❤️</div>
+ <h2>أحبك يا ماري</h2>
+ <p>حكايتنا لم تنتهِ... بل بدأت للتو.</p>
+</footer>
+
+<script>
+const questions=[
+ "ما أجمل ذكرى تتذكرينها بيننا؟",
+ "ما أكثر شيء تحبينه في علاقتنا؟",
+ "أين تتمنين أن نسافر معاً؟",
+ "ما الحلم الذي تريدين أن نحققه معاً؟",
+ "ما الرسالة التي تريدين أن تقوليها لي الآن؟"
+];
+let current=0;
+function nextQuestion(){
+ current=(current+1)%questions.length;
+ document.getElementById("question").textContent=questions[current];
+ document.getElementById("answer").value="";
+}
+function showLetter(n){
+ const el=document.getElementById("letter"+n);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+document.getElementById("photos").addEventListener("change",function(){
+ const gallery=document.getElementById("gallery");
+ [...this.files].forEach(file=>{
+  const reader=new FileReader();
+  reader.onload=e=>{
+   const img=document.createElement("img");
+   img.src=e.target.result;
+   gallery.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+ });
+});
+</script>
+</body>
+</html>
